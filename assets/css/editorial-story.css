@@ -837,11 +837,15 @@ body.fz-editorial-page .fz-header.on-dark .nav-desktop-cta .ed-pill-cta:hover {
 /* Connected vs Disconnected Switcher */
 .ed-compare-toggle {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--ed-light);
   border: 1px solid var(--ed-rule-light);
   width: fit-content;
+  max-width: 100%;
+  gap: 2px;
 }
 
 .ed-compare-btn {
@@ -1433,13 +1437,37 @@ body.fz-editorial-page .console-viewport .tb-feed-item { flex-direction: column;
     grid-template-rows: 220px auto;
     padding-bottom: 0;
   }
+  .ed-drive-sky {
+    padding-top: 38px;
+  }
+  .ed-drive-hud {
+    top: 14px;
+    left: 1rem;
+    gap: 0.65rem;
+  }
   .ed-drive-strip-viewport {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
   }
   .ed-drive-strip {
     transform: none !important;
-    padding-bottom: 0.75rem;
+    padding: 0 1rem 0.9rem;
+    gap: 1.25rem;
+  }
+  .ed-drive-intro {
+    flex: 0 0 min(82vw, 330px);
+    scroll-snap-align: start;
+  }
+  .ed-service-col {
+    flex: 0 0 min(78vw, 290px);
+    scroll-snap-align: start;
+  }
+  .ed-curve-label {
+    top: 0.9rem;
+    left: 1rem;
+    right: 1rem;
+    font-size: 0.62rem;
   }
   .ed-split-highway {
     grid-template-columns: 1fr;
@@ -1500,7 +1528,51 @@ body.fz-editorial-page .console-viewport .tb-feed-item { flex-direction: column;
   }
   .ed-yard-actions .ed-pill-cta {
     width: 100%;
-    padding: 0.65rem 1rem;
+    padding: 0.7rem 1rem;
+    white-space: normal;
+    text-align: center;
+    min-height: 44px;
+  }
+  .ed-pill-cta {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+  .ed-compare-toggle {
+    width: 100%;
+  }
+  .ed-compare-btn {
+    flex: 1 1 auto;
+    font-size: 0.6rem;
+    padding: 0.45rem 0.65rem;
+    text-align: center;
+  }
+  .ed-tech-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .ed-careers-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 16px;
+  }
+  .ed-final-cta .ed-pill-cta {
+    width: 100%;
+  }
+  .ed-drive-footer {
+    padding: 0.65rem 1rem 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .ed-yard-title {
+    font-size: 2.35rem;
+  }
+  .ed-yard-micro-stats {
+    font-size: 0.61rem;
+  }
+  .ed-service-col,
+  .ed-drive-intro {
+    flex: 0 0 85vw;
   }
 }
 

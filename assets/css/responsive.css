@@ -41,6 +41,25 @@
 
   .tb-mock-panel {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tb-table-preview {
+    min-width: 520px;
+  }
+
+  .tb-logo-container {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 
   .ai-pipeline-matrix {
@@ -108,7 +127,39 @@
   .header-logo-link img,
   .header-logo-link svg {
     height: 28px;
-    max-width: 215px;
+    max-width: min(210px, calc(100vw - 96px));
+  }
+
+  .btn-fz {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    min-height: 46px;
+  }
+
+  .card-light-modern {
+    padding: 1.4rem 1.15rem;
+  }
+
+  .sticky-mobile-cta .btn-fz {
+    min-height: 42px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .fz-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .fz-input,
+  .fz-select,
+  .fz-textarea {
+    font-size: 16px; /* Prevent iOS auto-zoom on focus */
+  }
+
+  .tb-logo-img {
+    max-height: 38px;
   }
 
   .hero-section,
@@ -261,7 +312,42 @@
   }
 
   .btn-fz {
-    min-height: 48px; /* Comfortable mobile tap target */
+    min-height: 46px; /* Comfortable mobile tap target */
+  }
+
+  .hero-metric-item {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .integration-chips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .segments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-truckbill-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-truckbill-card .btn-fz {
+    width: 100%;
+  }
+
+  .fz-footer {
+    padding: 3.5rem 0 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .integration-chips-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-metrics-strip {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
