@@ -198,7 +198,7 @@
             <p class="lead-text mb-4">
               Unlike legacy ERP databases that lock tables during freight calculations, Fleetezee runs on an asynchronous event mesh. Every state transition—from gate-in to FASTag toll debit—is processed as an immutable stream.
             </p>
-            <div class="d-flex flex-column gap-3 text-white small">
+            <div class="d-flex flex-column gap-3 text-dark small">
               <div class="p-3 rounded bg-white border border-light-subtle shadow-sm">
                 <strong class="text-teal font-monospace d-block mb-1">01. SUB-SECOND EVENT PROPAGATION</strong>
                 Toll debits from NPCI FASTag streams automatically attach to corresponding open voyage manifests without manual human intervention.
@@ -208,7 +208,7 @@
                 Dozens of regional depots across India issue Lorry Receipts simultaneously with zero collision, guaranteed unique serial keys, and instant central ledger synchronization.
               </div>
               <div class="p-3 rounded bg-white border border-light-subtle shadow-sm">
-                <strong class="text-white font-monospace d-block mb-1">03. AUDIT-PROOF TIME-SERIES STORE</strong>
+                <strong class="text-dark font-monospace d-block mb-1">03. AUDIT-PROOF TIME-SERIES STORE</strong>
                 Every change to freight rates, fuel issuances, and driver balance advances retains an immutable cryptographic audit log for financial compliance.
               </div>
             </div>
@@ -220,17 +220,17 @@
                 <span class="text-teal font-monospace small">STREAMING: ACTIVE</span>
               </div>
               <div class="font-monospace small text-muted-dark d-flex flex-column gap-2">
-                <div class="p-2 rounded bg-white border border-light-subtle shadow-sm text-white">
-                  <span class="text-teal">18:24:02.102</span> [EVT] TRIP_DISPATCHED (Trip: TB-94102, Corridor: BOM-DEL)
+                <div class="p-2 rounded bg-light border border-light-subtle text-dark">
+                  <span class="text-teal fw-semibold">18:24:02.102</span> [EVT] TRIP_DISPATCHED (Trip: TB-94102, Corridor: BOM-DEL)
                 </div>
-                <div class="p-2 rounded bg-white border border-light-subtle shadow-sm text-white">
-                  <span class="text-azure">18:24:03.450</span> [NIC_SYNC] E-Way Bill #482910482012 Verified Valid
+                <div class="p-2 rounded bg-light border border-light-subtle text-dark">
+                  <span class="text-azure fw-semibold">18:24:03.450</span> [NIC_SYNC] E-Way Bill #482910482012 Verified Valid
                 </div>
-                <div class="p-2 rounded bg-white border border-light-subtle shadow-sm text-white">
-                  <span class="text-teal">18:24:04.210</span> [FIN_LEDGER] Driver Advance ₹45,000 Provisioned
+                <div class="p-2 rounded bg-light border border-light-subtle text-dark">
+                  <span class="text-teal fw-semibold">18:24:04.210</span> [FIN_LEDGER] Driver Advance ₹45,000 Provisioned
                 </div>
-                <div class="p-2 rounded bg-white border border-light-subtle shadow-sm text-white">
-                  <span class="text-muted-dark">18:24:05.001</span> [NOTIFY] WhatsApp LR dispatched to Jindal Steel Logistics
+                <div class="p-2 rounded bg-light border border-light-subtle text-dark">
+                  <span class="text-muted-dark fw-semibold">18:24:05.001</span> [NOTIFY] WhatsApp LR dispatched to Jindal Steel Logistics
                 </div>
               </div>
             </div>
@@ -311,7 +311,7 @@
                 <span class="font-monospace text-teal small">POST /v1/trips/dispatch</span>
                 <span class="badge bg-secondary font-monospace small">HTTP 201 CREATED</span>
               </div>
-              <pre class="m-0 p-3 rounded bg-white border border-light-subtle shadow-sm text-white font-monospace small overflow-auto" style="max-height: 280px;"><code>{
+              <pre class="m-0 p-3 rounded font-monospace small overflow-auto" style="max-height: 280px; background: #0B1B2B; color: #E2E8F0; border: 1px solid #1E3A5F;"><code>{
   "trip_id": "TB-94102",
   "corridor": {
     "origin": "IN-BOM-01",

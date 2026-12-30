@@ -385,10 +385,14 @@
     // 1. Draw Reach Stacker (left side) behind container
     drawReachStacker(ctx, cBaseX, roadY, effScale, spX, spY);
 
+    // Subtle ambient headlight pulse when playing (freezes visibly when paused)
+    const ambientPulse = (prefersReduced || isPaused) ? 0 : Math.sin(time * 2.4) * 0.18;
+    const effectiveHeadlights = clamp(headlightsOn + ambientPulse, 0.15, 1.0);
+
     // 2. Draw Semi-Truck waiting at Loading Bay 12
     drawSemiTruck(ctx, tBaseX, roadY, effScale, {
       hasContainer: containerOnTruck,
-      headlightsOn,
+      headlightsOn: effectiveHeadlights,
       suspensionDrop,
       containerColor: '#0D9488'
     });
@@ -553,21 +557,22 @@
     ctx.fillStyle = '#0B1B2B';
     ctx.fillRect(0, roadY, w, roadH);
 
-    // Scrolling dashed road lane lines
-    const dashOffset = ((prefersReduced ? 0 : p * 1200) % 90);
-    ctx.fillStyle = 'rgba(245, 243, 238, 0.22)';
-    for (let dx = -90; dx < w + 90; dx += 90) {
+    // Scrolling dashed road lane lines (smooth scroll + gentle ambient cruise when unpaused)
+    const ambientDash = (prefersReduced || isPaused) ? 0 : time * 42;
+    const dashOffset = ((prefersReduced ? 0 : p * 1200 + ambientDash) % 90 + 90) % 90;
+    ctx.fillStyle = 'rgba(245, 243, 238, 0.28)';
+    for (let dx = -90; dx < w + 180; dx += 90) {
       ctx.fillRect(dx - dashOffset, roadY + roadH * 0.48, 44, 3);
     }
 
     // Truck drives slightly left-to-right across center viewport
     const truckX = prefersReduced ? w * 0.48 : lerp(w * 0.26, w * 0.62, p);
-    const wheelAngle = prefersReduced ? 0 : p * Math.PI * 16;
+    const wheelAngle = prefersReduced ? 0 : p * Math.PI * 16 + (isPaused ? 0 : time * 2.6);
 
     drawSemiTruck(ctx, truckX, roadY + 14 * scale, scale, {
       hasContainer: true,
       wheelAngle,
-      headlightsOn: 0.75,
+      headlightsOn: clamp(0.75 + ((prefersReduced || isPaused) ? 0 : Math.sin(time * 2.4) * 0.12), 0.4, 1),
       containerColor: '#0D9488'
     });
 
@@ -730,15 +735,18 @@
     ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
     ctx.stroke();
 
-    // Dashed centerline
-    ctx.strokeStyle = 'rgba(245, 243, 238, 0.25)';
+    // Dashed centerline (continuous motion synced to scroll + ambient flow)
+    const curveAmbient = (prefersReduced || isPaused) ? 0 : time * 32;
+    ctx.strokeStyle = 'rgba(245, 243, 238, 0.28)';
     ctx.lineWidth = 2;
     ctx.setLineDash([20, 20]);
+    ctx.lineDashOffset = prefersReduced ? 0 : -(p * 260 + curveAmbient);
     ctx.beginPath();
     ctx.moveTo(p0.x, p0.y);
     ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
 
     // Junction label on right
     ctx.fillStyle = 'rgba(16, 43, 70, 0.58)';
@@ -757,30 +765,36 @@
     const { ctx, w, h } = setup;
     ctx.clearRect(0, 0, w, h);
 
-    const rect = splitHighway.getBoundingClientRect();
-    const p = clamp(-rect.top / Math.max(1, splitHighway.offsetHeight - window.innerHeight), 0, 1);
+    // Measure the real <section class="ed-split-highway"> box (not the display:contents wrapper)
+    const splitSection = document.getElementById('reliability') || splitHighway.parentElement || splitHighway;
+    const rect = splitSection.getBoundingClientRect();
+    const p = clamp(-rect.top / Math.max(1, splitSection.offsetHeight - window.innerHeight), 0, 1);
 
     const isMobile = window.innerWidth < 992;
 
     if (isMobile) {
       // Horizontal mini-lane on mobile
-      ctx.strokeStyle = 'rgba(245, 243, 238, 0.25)';
+      const mobAmbient = (prefersReduced || isPaused) ? 0 : time * 32;
+      ctx.strokeStyle = 'rgba(245, 243, 238, 0.28)';
       ctx.lineWidth = 2;
       ctx.setLineDash([16, 16]);
+      ctx.lineDashOffset = prefersReduced ? 0 : -(p * 200 + mobAmbient);
       ctx.beginPath();
       ctx.moveTo(0, h / 2);
       ctx.lineTo(w, h / 2);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.lineDashOffset = 0;
       const tx = prefersReduced ? w * 0.5 : lerp(w * 0.15, w * 0.85, p);
       drawTopDownTruck(ctx, tx, h / 2, 0, 0.68, 1);
       return;
     }
 
-    // Vertical lane scrolling dashes
-    const dashShift = prefersReduced ? 0 : (p * 900) % 56;
-    ctx.fillStyle = 'rgba(245, 243, 238, 0.24)';
-    for (let dy = -56; dy < h + 56; dy += 56) {
+    // Vertical lane scrolling dashes (continuous down-lane motion)
+    const laneAmbient = (prefersReduced || isPaused) ? 0 : time * 42;
+    const dashShift = prefersReduced ? 0 : ((p * 900 + laneAmbient) % 56 + 56) % 56;
+    ctx.fillStyle = 'rgba(245, 243, 238, 0.28)';
+    for (let dy = -56; dy < h + 112; dy += 56) {
       ctx.fillRect(w / 2 - 1.5, dy - dashShift, 3, 26);
     }
 
@@ -895,12 +909,16 @@
   if (motionBtn) {
     const syncMotionLabel = () => {
       motionBtn.textContent = isPaused ? '▶ Play Motion' : '⏸ Pause Motion';
+      motionBtn.classList.toggle('is-paused', isPaused);
+      motionBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
       motionBtn.setAttribute('aria-label', isPaused ? 'Play ambient motion' : 'Pause ambient motion');
+      document.body.dataset.motion = isPaused ? 'paused' : 'playing';
     };
     syncMotionLabel();
     motionBtn.addEventListener('click', () => {
       isPaused = !isPaused;
       syncMotionLabel();
+      renderAllScrollScenes();
       if (!isPaused && !rafId) {
         lastFrame = performance.now();
         rafId = requestAnimationFrame(tick);
@@ -954,10 +972,9 @@
   function tick(now) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
-    if (!isPaused) time += dt;
-
-
     if (!isPaused) {
+      time += dt;
+      renderAllScrollScenes();
       rafId = requestAnimationFrame(tick);
     } else {
       rafId = null;

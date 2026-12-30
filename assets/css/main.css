@@ -601,14 +601,40 @@ a {
   gap: 1.25rem;
 }
 
-.social-links a {
-  color: #94A3B8;
-  font-size: 1.1rem;
+.social-links a,
+.fz-footer .social-links a,
+.fz-footer .social-links a.text-muted-dark {
+  color: #CBD5E1 !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible,
+.fz-footer .social-links a:hover,
+.fz-footer .social-links a.text-muted-dark:hover {
+  color: #FFFFFF !important;
+  background-color: rgba(34, 166, 161, 0.16);
+  border-color: rgba(34, 166, 161, 0.45);
+  transform: translateY(-2px);
+}
+
+.text-hover-white {
   transition: color 0.2s ease;
 }
 
-.social-links a:hover {
-  color: var(--tb-teal-light);
+.text-hover-white:hover {
+  color: #FFFFFF !important;
+}
+
+.bg-teal {
+  background-color: var(--tb-teal-soft) !important;
+  border: 1px solid rgba(13, 148, 136, 0.3);
+  color: var(--tb-teal-dark) !important;
 }
 
 /* Sticky Bottom Mobile Bar */

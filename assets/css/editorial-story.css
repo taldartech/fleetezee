@@ -395,25 +395,42 @@ body.fz-editorial-page .fz-header.on-dark .nav-desktop-cta .ed-pill-cta:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: transparent;
-  border: 1px solid currentColor;
-  color: inherit;
+  background: rgba(34, 166, 161, 0.12);
+  border: 1px solid rgba(34, 166, 161, 0.55);
+  color: var(--ed-teal-dark);
   border-radius: 999px;
-  padding: 0.18rem 0.65rem;
+  padding: 0.2rem 0.72rem;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  opacity: 0.86;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ed-telemetry-bar.on-dark .ed-motion-toggle {
+  color: #5EEAD4;
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(34, 166, 161, 0.16);
 }
 
 .ed-motion-toggle:hover {
-  opacity: 1;
+  background: var(--ed-teal);
   border-color: var(--ed-teal);
-  color: var(--ed-teal);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+.ed-motion-toggle.is-paused,
+.ed-telemetry-bar.on-dark .ed-motion-toggle.is-paused {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.7);
+  color: #B45309;
+}
+
+.ed-telemetry-bar.on-dark .ed-motion-toggle.is-paused {
+  color: #FCD34D;
 }
 
 /* --------------------------------------------------------------------------
